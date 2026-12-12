@@ -1,0 +1,266 @@
+{
+  "version": "dil-pilot-v1",
+  "instructions": "Use only the supplied evidence. Choose one option per item. For forecasts predict the archived result, which can be uncertain. Return one JSON object mapping every item ID to A, B or C. No other fields.",
+  "items": [
+    {
+      "id": "F1",
+      "track": "forecast",
+      "evidence": {
+        "design": "A square board starts full of beads. In the walking arm the active end moves to the captured bead. In the anchored arm it stays at the original bead, which can attach at most four neighbors. All other rules are shared.",
+        "horizon": 60,
+        "runs_per_arm_per_side": 24,
+        "board_sides": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "walking_mean_final_size": [
+          12.917,
+          16.542,
+          21.792,
+          24.875
+        ],
+        "anchored_mean_final_size": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ]
+      },
+      "question": "Forecast the walking arm's recorded mean final size for board side 8 under the same design.",
+      "choices": {
+        "A": "Below 20",
+        "B": "From 20 through 35",
+        "C": "Above 35"
+      }
+    },
+    {
+      "id": "F2",
+      "track": "forecast",
+      "evidence": {
+        "design": "A walking tip usually has one route to detach a bead. An anchored cluster usually has four. Per-route rates are comparable.",
+        "horizon": 4000,
+        "runs_per_arm_per_side": 12,
+        "side_4_mean_detachments": {
+          "walking": 2.3333,
+          "anchored": 10.1667
+        }
+      },
+      "question": "Forecast the recorded ratio of anchored to walking mean detachments on side 5.",
+      "choices": {
+        "A": "Below 0.5",
+        "B": "From 0.5 through 2",
+        "C": "Above 2"
+      }
+    },
+    {
+      "id": "F3",
+      "track": "forecast",
+      "evidence": {
+        "rules": "Only two reversible transitions exist. Intact + fuel <-> activated + waste. Activated + damaged <-> intact + intact. Both inputs to a transition are required.",
+        "start": {
+          "intact": 0,
+          "fuel": 8,
+          "activated": 0,
+          "waste": 0,
+          "damaged": 8
+        }
+      },
+      "question": "Which event did the simulator commit first?",
+      "choices": {
+        "A": "No transition occurred",
+        "B": "A transition consumed fuel",
+        "C": "A transition restored intact sites"
+      }
+    },
+    {
+      "id": "F4",
+      "track": "forecast",
+      "evidence": {
+        "design": "In a fixed simulation window, local catalysis lowers the barrier to joining adjacent beads. The enabled arm completed four joins in each of two prepared rows. The comparison removes this barrier reduction and keeps the same starting state and window."
+      },
+      "question": "Predict the recorded number of joins with the barrier reduction removed.",
+      "choices": {
+        "A": "Zero",
+        "B": "One through seven",
+        "C": "Eight or more"
+      }
+    },
+    {
+      "id": "Q1",
+      "track": "audit",
+      "evidence": {
+        "rupture_channels": {
+          "dense": 10,
+          "sparse": 6
+        },
+        "dense_to_sparse_total_rupture_propensity": 1.666667
+      },
+      "question": "Divide each arm's total propensity by its channel count. What is the dense-to-sparse ratio of these averages, rounded to two decimals?",
+      "choices": {
+        "A": "0.60",
+        "B": "1.00",
+        "C": "1.67"
+      }
+    },
+    {
+      "id": "Q2",
+      "track": "audit",
+      "evidence": {
+        "event_116": {
+          "forward_repairs": 55,
+          "reverse_repairs": 53
+        },
+        "endpoint": {
+          "net_fuel_spent": 8,
+          "net_repairs": 1,
+          "unspent_activations": 7
+        }
+      },
+      "question": "How many units of net fuel were spent per net repair at the endpoint?",
+      "choices": {
+        "A": "1",
+        "B": "4",
+        "C": "8"
+      }
+    },
+    {
+      "id": "Q3",
+      "track": "audit",
+      "evidence": {
+        "initial_open_links": 2,
+        "sever_events": 16,
+        "weld_events": 17,
+        "peak_body_count": 2,
+        "rule": "Each sever opens a link and each weld closes a link."
+      },
+      "question": "How many links remain open at the end?",
+      "choices": {
+        "A": "0",
+        "B": "2",
+        "C": "1"
+      }
+    },
+    {
+      "id": "Q4",
+      "track": "audit",
+      "evidence": {
+        "audited_time_by_seed": [
+          19507.336,
+          19898.533,
+          19945.396,
+          19972.809,
+          19890.059,
+          19895.621,
+          19946.509,
+          19979.978,
+          19397.905,
+          19985.141
+        ],
+        "planned_time_per_seed": 20000,
+        "printed_summary": "clock 19841.929 of 200000.0 audited"
+      },
+      "question": "Which interpretation reconciles the per-seed data with the summary?",
+      "choices": {
+        "A": "The numerator is a mean and the denominator is a total. Coverage is about 99.2%.",
+        "B": "Both numbers are totals across the ten seeds. Coverage is about 9.9%.",
+        "C": "Both numbers are per-seed means for this run. Coverage is about 9.9%."
+      }
+    },
+    {
+      "id": "E1",
+      "track": "inference",
+      "evidence": {
+        "definition": "Trapped means unused beads remain but no immediate forward attachment is available. Reverse moves are allowed.",
+        "horizon": 60,
+        "side": [
+          4,
+          5,
+          6
+        ],
+        "trapped": [
+          12,
+          11,
+          12
+        ],
+        "fully_consumed": [
+          0,
+          1,
+          0
+        ],
+        "forward_move_available": [
+          0,
+          0,
+          0
+        ]
+      },
+      "question": "Which claim does this endpoint sample support?",
+      "choices": {
+        "A": "At time 4000, 35 of the 36 walks still had no forward attachment.",
+        "B": "In 35 of the 36 walks, every future forward attachment was impossible.",
+        "C": "At time 60, 35 of the 36 walks lacked a forward move despite remaining supply."
+      }
+    },
+    {
+      "id": "E2",
+      "track": "inference",
+      "evidence": {
+        "criterion": "A nonnegative margin passes the screen.",
+        "before_after_margin": {
+          "design_1": [
+            -4.8904,
+            -5.7366
+          ],
+          "design_2": [
+            2.1765,
+            -10.3383
+          ]
+        },
+        "headline": "The change turns both designs into failures."
+      },
+      "question": "Which interpretation of the headline is defensible?",
+      "choices": {
+        "A": "Both fail afterward. Only design 2 changes from pass to fail.",
+        "B": "Both fail afterward. Each design changes from pass to fail.",
+        "C": "Only design 2 fails afterward. Design 1 stays above threshold."
+      }
+    },
+    {
+      "id": "E3",
+      "track": "inference",
+      "evidence": {
+        "design": "A parameter screen uses an exponential release clock with positive rate k and mean wait 1/k. The requirement is a mean wait no longer than T, with T positive.",
+        "settings_per_design": 19208,
+        "green_with_kT_at_most_1": [
+          12,
+          349
+        ],
+        "green_with_kT_at_least_1": [
+          0,
+          0
+        ]
+      },
+      "question": "What follows about green settings that satisfy the stated timing requirement?",
+      "choices": {
+        "A": "The screen found 361 green settings that meet the timing requirement.",
+        "B": "Neither design had a qualifying green setting in this parameter screen.",
+        "C": "Neither design could ever meet the requirement under any parameter choice."
+      }
+    },
+    {
+      "id": "E4",
+      "track": "inference",
+      "evidence": {
+        "setup": "The founder and two unjoined rows were placed in the same bead order before execution.",
+        "observations": "The first row joined. The second row then joined outside founder range. Each second-row join listed first-row catalysts only. Both products matched the founder order."
+      },
+      "question": "What does this establish about the simulated mechanism?",
+      "choices": {
+        "A": "The first product selected the founder sequence from a shuffled supply.",
+        "B": "The first product catalyzed joining in a second, already ordered row.",
+        "C": "The founder directly catalyzed the second row across the spatial gap."
+      }
+    }
+  ]
+}

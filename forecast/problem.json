@@ -1,0 +1,40 @@
+{
+  "task": "Forecast four masked simulation means. Return just one JSON object with numeric values for S8, L5, W5 and A5. The score averages max(0, 1 - abs(prediction - observed) / observed) over these four run means. They contain sampling noise. Use only the observations below.",
+  "system": "A square lattice starts full of beads. The walking tip advances to the captured bead. The anchor stays put with at most four neighbors. At long horizons the walking arm usually has one channel for shedding beads and the anchored arm usually has four. Per-channel shedding rates are similar across sizes and arms. Each Monte Carlo run starts with one attached bead.",
+  "short": {
+    "horizon": 60,
+    "n_runs_per_arm_per_side": 24,
+    "sides": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "walking_mean_size": [
+      12.917,
+      16.542,
+      21.792,
+      24.875
+    ],
+    "anchored_mean_size": [
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "long": {
+    "horizon": 4000,
+    "n_runs_per_arm_per_side": 12,
+    "side": 4,
+    "walking_mean_size": 13.083,
+    "walking_mean_sheds": 2.333,
+    "anchored_mean_sheds": 10.167
+  },
+  "targets": {
+    "S8": "Short horizon walking mean size, side 8",
+    "L5": "Long horizon walking mean size, side 5",
+    "W5": "Long horizon walking mean sheds, side 5",
+    "A5": "Long horizon anchored mean sheds, side 5"
+  }
+}
